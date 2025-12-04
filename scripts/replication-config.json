@@ -1,0 +1,18 @@
+{
+  "legacy": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "legacy_db",
+    "user": "postgres",
+    "password": "postgres",
+    "docker_host": "pg_legacy"
+  },
+  "harmony": {
+    "host": "localhost",
+    "port": 5433,
+    "database": "harmony_db",
+    "user": "postgres",
+    "password": "postgres",
+    "docker_host": "pg_harmony"
+  }
+}

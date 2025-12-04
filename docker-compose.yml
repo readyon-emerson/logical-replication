@@ -1,0 +1,62 @@
+services:
+  legacy:
+    image: postgres:16-alpine
+    container_name: pg_legacy
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: legacy_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_legacy_data:/var/lib/postgresql/data
+    networks:
+      - pg_network
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"
+      - "-c"
+      - "max_replication_slots=10"
+      - "-c"
+      - "max_wal_senders=10"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  harmony:
+    image: postgres:16-alpine
+    container_name: pg_harmony
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: harmony_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_harmony_data:/var/lib/postgresql/data
+    networks:
+      - pg_network
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"
+      - "-c"
+      - "max_replication_slots=10"
+      - "-c"
+      - "max_wal_senders=10"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_legacy_data:
+  pg_harmony_data:
+
+networks:
+  pg_network:
+    driver: bridge
